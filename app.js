@@ -1,7 +1,7 @@
 import {analyzeSource} from "./engine/client.js";
 import {
   listReviews, getReview, saveReview, setFindingStatus, listDocuments, generateDocument,
-  editSection, resolveSection, getDocument, exportMarkdown
+  editSection, resolveSection, exportMarkdown
 } from "./store.js";
 
 const byId = id => document.getElementById(id);
@@ -164,6 +164,7 @@ function renderFindings() {
     const locator = button("定位 " + rangeLabel(finding), "loc", () => locate(finding));
     const label = el("label", null, "处理状态");
     const status = el("select");
+    status.setAttribute("aria-label", finding.ruleId + " 处理状态");
     ["待确认", "已确认", "已驳回"].forEach(s => status.add(new Option(s, s)));
     status.value = finding.status;
     status.onchange = () => {
@@ -197,7 +198,7 @@ function exportDoc(doc) {
     say("已导出 " + typeName(doc.type) + " V" + doc.version + "。");
   } catch (error) { reportError(error); }
 }
-function beginEdit(card, doc, section) {
+function beginEdit(doc, section) {
   if (!abandonDraft()) return;
   renderDocs();
   const target = [...byId("docsArea").querySelectorAll(".section-card")].find(n => n.dataset.key === section.key);
@@ -227,6 +228,7 @@ function renderDocs() {
   const tools = el("div", "doc-controls");
   const label = el("label", null, "类型");
   const type = el("select");
+  type.setAttribute("aria-label", "类型");
   for (const t of ["interface", "report"]) type.add(new Option(typeName(t), t));
   type.value = docType;
   type.onchange = () => {
@@ -239,6 +241,7 @@ function renderDocs() {
   if (doc) {
     const versionLabel = el("label", null, "版本");
     const version = el("select");
+    version.setAttribute("aria-label", "版本");
     versions.forEach(d => version.add(new Option("V" + d.version, d.id)));
     version.value = doc.id;
     version.onchange = () => {
@@ -269,7 +272,7 @@ function renderDocs() {
       }
       card.append(choice);
     } else if (editable) {
-      card.append(button("编辑说明", "", () => beginEdit(card, doc, section)));
+      card.append(button("编辑说明", "", () => beginEdit(doc, section)));
     }
     box.append(card);
   }

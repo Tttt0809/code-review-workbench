@@ -1,0 +1,8 @@
+Browser runtime: Pyodide v0.27.7, original, unmodified runtime artifacts from the pyodide npm package.
+Pyodide (Mozilla Public License 2.0): see PYODIDE-LICENSE.
+Original source and build recipes: https://github.com/pyodide/pyodide/tree/0.27.7
+Release package: https://registry.npmjs.org/pyodide/-/pyodide-0.27.7.tgz
+CPython 3.12.7 and its standard library: see PYTHON-LICENSE.
+CPython source: https://github.com/python/cpython/tree/v3.12.7
+Emscripten 3.1.58: see EMSCRIPTEN-LICENSE.
+The application only uses the bundled Python standard library.

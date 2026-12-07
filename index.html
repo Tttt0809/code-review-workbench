@@ -30,13 +30,14 @@
       <section class="panel editor-panel" aria-labelledby="sourceTitle">
         <div class="panel-head"><h2 id="sourceTitle">源码</h2><div class="button-row">
           <button type="button" id="sample">载入样例</button>
-          <button type="button" id="upload">打开文件</button>
+          <button type="button" id="upload">打开自己的 .py 文件</button>
           <input type="file" id="fileInput" accept=".py,text/x-python" hidden>
         </div></div>
+        <p id="inputHelp" class="input-help">可以直接替换下方示例，粘贴你自己的 Python 代码，再点「运行审查」。</p>
         <label class="path-label" for="path">文件路径 <input id="path" autocomplete="off" spellcheck="false" value="order_demo.py"></label>
         <div class="editor-body">
           <pre id="gutter" aria-hidden="true">1</pre>
-          <textarea id="source" aria-label="Python 源代码" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" placeholder="粘贴 Python 源码，或载入订单计算样例。"></textarea>
+          <textarea id="source" aria-label="Python 源代码" aria-describedby="inputHelp" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" placeholder="在这里输入或粘贴你的 Python 代码"></textarea>
         </div>
         <div class="editor-foot"><span id="lineCount">0 行</span><button type="button" class="run" id="run">运行审查 <span aria-hidden="true">→</span></button></div>
       </section>
@@ -46,6 +47,7 @@
           <span id="resultVersion" class="code-tag" hidden></span>
         </div>
         <div id="dirtyHint" hidden>源码已修改。运行审查后，右侧将更新为新版本。</div>
+        <p id="runError" class="run-error" role="alert" hidden></p>
         <div id="findingsArea" class="scroll-panel"></div>
         <div id="docsArea" class="scroll-panel" hidden></div>
       </section>

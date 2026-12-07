@@ -191,6 +191,9 @@ def analyze(files, config):
         path, source = item["path"], item["content"]
         try:
             tree = ast.parse(source, filename=path)
+            # The parser accepts context errors such as a return outside a function.
+            # Compilation checks the module without running the submitted code.
+            compile(tree, path, "exec", dont_inherit=True)
             scopes = _scope_index(source, path)
             lines = source.split("\n")
             for qualified, fn in _functions(tree):

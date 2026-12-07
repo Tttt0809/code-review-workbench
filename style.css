@@ -28,3 +28,5 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px 20px;bo
 @media(max-width:850px){.work-grid{grid-template-columns:minmax(0,1fr)}.page-title{margin-top:22px}.scroll-panel{max-height:none}.editor-body{min-height:280px;height:350px}.empty{padding:30px 8px}}
 @media(max-width:540px){.mast-inner{height:58px;gap:16px}.identity{font-size:15px;gap:6px}.symbol{width:27px;height:27px;font-size:16px}nav{gap:12px}nav a{font-size:13px}.team,.local-mode{display:none}main,.mast-inner{padding-inline:12px}.page-title p{font-size:13px}.work-grid{gap:12px}.panel-head,.tabs{padding-inline:12px}.scroll-panel{padding:12px}.history-row{grid-template-columns:auto 1fr;gap:4px 12px}.editor-body{height:285px;min-height:240px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.input-help { margin: 0; padding: 11px 16px 0; color: var(--muted); font-size: 13px; }
+.run-error { margin: 14px; padding: 12px 14px; border-left: 3px solid #a53e26; background: #fff3ed; color: #762c1a; overflow-wrap: anywhere; }

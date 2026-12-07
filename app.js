@@ -12,6 +12,7 @@ let docType = "interface";
 let docId = null;
 let resultView = "findings";
 let busy = false;
+let runError = "";
 let untouched = true;
 let draftArea = null;
 let draftOrigin = "";
@@ -57,12 +58,28 @@ function refreshInput() {
   byId("lineCount").textContent = lines + " 行";
   byId("gutter").textContent = Array.from({length: Math.min(Math.max(1, lines), 12000)}, (_, i) => i + 1).join("\n");
   byId("gutter").scrollTop = source.scrollTop;
-  byId("dirtyHint").hidden = !dirty();
+  refreshResultVisibility();
   byId("run").disabled = busy || !source.value.trim() || !pathBox.value.trim();
+}
+function refreshResultVisibility() {
+  const stale = dirty();
+  const hideResult = Boolean(stale || runError);
+  byId("dirtyHint").hidden = !stale || Boolean(runError);
+  byId("runError").textContent = runError;
+  byId("runError").hidden = !runError;
+  byId("findingsArea").hidden = hideResult || resultView !== "findings";
+  byId("docsArea").hidden = hideResult || resultView !== "docs";
+  byId("findingCount").hidden = !review || hideResult;
+  byId("resultVersion").hidden = !review || hideResult;
 }
 source.addEventListener("scroll", () => { byId("gutter").scrollTop = source.scrollTop; });
 for (const field of [source, pathBox]) {
-  field.addEventListener("input", () => { untouched = false; refreshInput(); });
+  field.addEventListener("input", () => {
+    runError = "";
+    untouched = false;
+    say("");
+    refreshInput();
+  });
 }
 function setBusy(value) {
   busy = value;
@@ -72,6 +89,7 @@ function setBusy(value) {
   refreshInput();
 }
 function replaceInput(path, code) {
+  runError = "";
   pathBox.value = path;
   source.value = code;
   source.scrollTop = source.scrollLeft = 0;
@@ -113,10 +131,10 @@ function showView(view, prompt = true) {
   resultView = view;
   for (const name of ["findings", "docs"]) {
     const active = name === view;
-    byId(name + "Area").hidden = !active;
     byId(name + "Tab").classList.toggle("selected", active);
     byId(name + "Tab").setAttribute("aria-pressed", String(active));
   }
+  refreshResultVisibility();
   return true;
 }
 byId("findingsTab").onclick = () => showView("findings");
@@ -314,6 +332,7 @@ byId("run").onclick = async () => {
   const code = source.value;
   const path = pathBox.value.trim();
   if (!path.toLowerCase().endsWith(".py")) return say("请填写以 .py 结尾的文件路径。", true);
+  runError = "";
   setBusy(true);
   say("正在准备 Python 规则引擎并解析源码，首次使用可能需要稍候。");
   try {
@@ -323,7 +342,10 @@ byId("run").onclick = async () => {
     untouched = false; docId = null;
     showView("findings", false); renderFindings(); renderDocs();
     say("审查完成，" + review.version + " 共 " + review.findings.length + " 项发现。");
-  } catch (error) { reportError(error); }
+  } catch (error) {
+    runError = "审查未完成：" + (error.message || String(error));
+    say("");
+  }
   finally { setBusy(false); if (location.hash === "#history") renderHistory(); }
 };
 window.addEventListener("hashchange", route);
